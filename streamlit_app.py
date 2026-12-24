@@ -89,13 +89,17 @@ TRAFFIC_DATA = [
     }
 ]
 
-# セッション状態の初期化
+# セッション状態の初期化（個別チェック版）
 if "score" not in st.session_state:
     st.session_state.score = 0
+if "hp" not in st.session_state:
     st.session_state.hp = 3
-    st.session_state.unlocked = set()  # 覚えた用語のIDを保存
+if "unlocked" not in st.session_state:
+    st.session_state.unlocked = set()
+if "current_traffic" not in st.session_state:
     st.session_state.current_traffic = random.choice(TRAFFIC_DATA)
-    st.session_state.last_result = None  # 直前の判定結果と解説
+if "last_result" not in st.session_state:
+    st.session_state.last_result = None
 
 # タブを作成
 tab1, tab2 = st.tabs(["🎮 防衛ゲーム", f"📖 用語図鑑 ({len(st.session_state.unlocked)}/{len(TRAFFIC_DATA)})"])
